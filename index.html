@@ -15,7 +15,7 @@
 
 <nav id="sidebar">
     <div class="sidebar-header">
-        <h1>🦊 Godot TPS Multiplayer</h1>
+        <h1> Godot TPS Multiplayer</h1>
         <p>Template • Godot 4.6</p>
     </div>
     <div class="nav-search">
@@ -74,33 +74,33 @@
 
     <div class="feature-grid">
         <div class="feature-card">
-            <h4>🌐 Server-Authoritative Networking</h4>
+            <h4> Server-Authoritative Networking</h4>
             <p>Server validates every shot, performs hitscan raycasts, applies damage, and tracks scores. Clients never apply damage directly.</p>
         </div>
         <div class="feature-card">
-            <h4>⏱️ Clock Sync & Interpolation</h4>
+            <h4> Clock Sync & Interpolation</h4>
             <p>NTP-style clock synchronization and RTT measurement with transform snapshot interpolation at 20 Hz for smooth remote player movement.</p>
         </div>
         <div class="feature-card">
-            <h4>🏃‍♂️ Lobby & Matchmaking</h4>
+            <h4> Lobby & Matchmaking</h4>
             <p>Server lobby allocation (up to 4 concurrent lobbies, 12 max players), lobby lock when full, map load handshake, and match start synchronization.</p>
         </div>
         <div class="feature-card">
-            <h4>🔫 Team Deathmatch</h4>
+            <h4> Team Deathmatch</h4>
             <p>Score-limit win condition, timed match, team assignment (Blue/Red), per-team spawn points, kill feed, and scoreboard.</p>
         </div>
         <div class="feature-card">
-            <h4>🔄 Rematch System</h4>
+            <h4> Rematch System</h4>
             <p>End-of-match results screen with rematch voting. Original-roster rematch sessions automatically recreate replacement lobbies.</p>
         </div>
         <div class="feature-card">
-            <h4>🖼️ Complete UI Suite</h4>
+            <h4> Complete UI Suite</h4>
             <p>Login/profile creation, main menu, matchmaking UI, match HUD (health, ammo, ping, kill feed), results screen, and pause menu.</p>
         </div>
     </div>
 
     <div class="callout info">
-        <h4>📋 What's Included</h4>
+        <h4> What's Included</h4>
         <p>Two standalone Godot projects: <code>Tps Client/</code> and <code>Tps Server/</code>. Each has its own <code>project.godot</code>, scenes, resources, and <code>res://</code> namespace. No external backend, matchmaking service, or cloud backend required.</p>
     </div>
 </section>
@@ -132,7 +132,7 @@
         </ol>
 
         <div class="callout info">
-            <h4>💡 Main Scene Configuration</h4>
+            <h4> Main Scene Configuration</h4>
             <p>The main scenes are referenced by UID in <code>project.godot</code>:</p>
             <ul>
                 <li><strong>Client:</strong> <code>run/main_scene="uid://cqbh3q3pc623w"</code> → <code>Tps Client/game/main_game.tscn</code></li>
@@ -207,7 +207,7 @@ godot --path "Tps Server" --headless --max-players 12</code></pre>
         </ul>
 
         <div class="callout info">
-            <h4>📐 Key Design Decision: Movement is Client-Authoritative</h4>
+            <h4> Key Design Decision: Movement is Client-Authoritative</h4>
             <p>The client sends its own transform snapshots to the server, which mirrors them for other clients. The server does <strong>not</strong> simulate client movement. This means movement feels responsive but is theoretically exploitable. Hit registration, however, is fully server-authoritative.</p>
         </div>
 
@@ -466,7 +466,7 @@ func broadcast_transform_snapshots() -> void:
         <p>Map selection is data-driven. The server selects a map via <code>MatchConfig.map_id</code>, which references a <code>MapData</code> entry in the server <code>MapCatalog</code>. Clients receive the <code>map_id</code> via the <code>s_start_loading_map</code> RPC and load the matching client map from their own <code>MapCatalog</code>.</p>
 
         <div class="callout info">
-            <h4>🗺️ Map Pairing</h4>
+            <h4> Map Pairing</h4>
             <p>Each map needs two <code>MapData</code> resources — one in each project — with the same <code>map_id</code>:</p>
             <ul>
                 <li><strong>Server:</strong> <code>MapData</code> with <code>server_map_scene</code> (headless map with colliders/spawn points)</li>
@@ -519,7 +519,7 @@ func broadcast_transform_snapshots() -> void:
         <p>Equivalently, select the <code>MatchConfig</code> resource in the editor's FileSystem dock, then set <strong>Map Id</strong> in the Inspector.</p>
 
         <div class="callout warning">
-            <h4>⚠️ Important Notes</h4>
+            <h4> Important Notes</h4>
             <ul>
                 <li><strong>map_id matching:</strong> The server's <code>MatchConfig.map_id</code> must match a <code>map_id</code> in both the server and client <code>MapCatalog</code>. Mismatched IDs produce a clear error instead of silently loading the wrong map.</li>
                 <li><strong>Spawn point naming:</strong> The server spawner splits spawn points by name prefix <code>"Blue"</code> / <code>"Red"</code>. Maps must include both sets for 2-team modes.</li>
@@ -586,7 +586,7 @@ func broadcast_transform_snapshots() -> void:
         </ol>
 
         <div class="callout info">
-            <h4>📊 Configurable vs Code-Required</h4>
+            <h4> Configurable vs Code-Required</h4>
             <p><strong>Resource-only (no code):</strong> Score limit, match duration, max players, team count, respawn settings, map selection.</p>
             <p><strong>Requires GDScript:</strong> New scoring logic, new win conditions, new spawn rules, new match-end conditions.</p>
         </div>
@@ -663,7 +663,7 @@ func broadcast_transform_snapshots() -> void:
         <p>Each project has separate <code>WeaponData</code> resources. The <code>weapon_id</code> must match exactly between client and server copies, or the server will reject fire requests. Adding a weapon means creating resource files and registering them in the catalog — no combat-service code changes are required.</p>
 
         <div class="callout info">
-            <h4>🔖 Weapon Identity Rule</h4>
+            <h4> Weapon Identity Rule</h4>
             <p>The client weapon's <code>weapon_id</code> must <strong>exactly match</strong> the server weapon's <code>weapon_id</code> (case-sensitive), or the server will reject fire requests.</p>
         </div>
 
@@ -820,7 +820,7 @@ func broadcast_transform_snapshots() -> void:
 
         <h3>Animation Conflicts</h3>
         <div class="callout warning">
-            <h4>⚠️ Upper-Body Filter During Airborne States</h4>
+            <h4> Upper-Body Filter During Airborne States</h4>
             <p>The upper-body blend filter (<code>BlendBody.filter_enabled</code>) must be disabled during jumping/falling/landing (<code>set_airborne_filter_override</code> / <code>begin_landing_filter</code>), otherwise aim animations distort full-body airborne movement. The landing filter lasts <code>landing_filter_duration</code> (exported, default 0.15 s).</p>
         </div>
 
@@ -1345,7 +1345,7 @@ godot --path "Tps Server" --headless --max-players 12</code></pre>
         <h2>Disconnect Errors Explained</h2>
 
         <div class="callout info">
-            <h4>ℹ️ Engine Console Messages on Disconnect</h4>
+            <h4> Engine Console Messages on Disconnect</h4>
             <p>When a player disconnects during or after a match, you may see messages like these in the Godot console:</p>
             <pre>E   get_node: Node not found: "Server/&lt;lobby_id&gt;/&lt;peer_id&gt;/Player/MultiplayerSynchronizer"
 E   get_cached_object: Failed to get cached node from peer &lt;peer_id&gt; with cache ID 3.</pre>
